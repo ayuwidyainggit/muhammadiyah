@@ -77,8 +77,8 @@
 
         <div class="grid2">
           <div class="card">
-            <h3>A. Collection Rate per Wilayah</h3>
-            <p class="card-desc">Ranking PWM berdasarkan collection rate, bulan berjalan.</p>
+            <h3>A. Collection Rate per Cabang (PCM)</h3>
+            <p class="card-desc">Ranking PCM berdasarkan collection rate, bulan berjalan -- lingkup PDM Kota Magelang, PWM Jawa Tengah (satu-satunya PWM yang datanya tersedia saat ini).</p>
             <div id="kn-wilayah-bars"></div>
             <div class="legend-row">
               <span><span class="legend-dot" style="background:var(--accent);"></span>≥85% baik</span>
@@ -93,7 +93,7 @@
             <div class="filter-bar">
               <select id="kn-filter-tahun" onchange="onTrendFilterChange()"><option>2026</option><option>2025</option></select>
               <select id="kn-filter-bulan" onchange="onTrendFilterChange()"><option value="">Semua Bulan</option><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option></select>
-              <select id="kn-filter-wilayah" onchange="onTrendFilterChange()"><option value="">Semua Wilayah</option><option>Jawa Barat</option><option>Jawa Timur</option><option>Jawa Tengah</option><option>DKI Jakarta</option><option>DI Yogyakarta</option><option>Sumatera</option><option>Kalimantan</option><option>Sulawesi</option></select>
+              <select id="kn-filter-wilayah" onchange="onTrendFilterChange()"><option value="">Semua Cabang (PCM)</option><option>PCM Magelang Selatan</option><option>PCM Magelang Tengah</option><option>PCM Magelang Utara</option></select>
               <select id="kn-filter-jenjang" onchange="onTrendFilterChange()"><option value="">Semua Jenjang</option><option>SD/MI</option><option>SMP/MTs</option><option>SMA/MA</option><option>SMK</option></select>
             </div>
             <div id="national-trend-chart"></div>
@@ -153,15 +153,13 @@
         collectionRate: 86.4, tunggakanRp: 17000000000, transaksi: 450230,
       };
 
-      const wilayahCollectionData = [
-        { wilayah: 'Jawa Barat', rate: 91 },
-        { wilayah: 'DKI Jakarta', rate: 89 },
-        { wilayah: 'Jawa Timur', rate: 88 },
-        { wilayah: 'DI Yogyakarta', rate: 85 },
-        { wilayah: 'Jawa Tengah', rate: 84 },
-        { wilayah: 'Sumatera', rate: 81 },
-        { wilayah: 'Kalimantan', rate: 76 },
-        { wilayah: 'Sulawesi', rate: 72 },
+      // Lingkup data saat ini baru PWM Jawa Tengah -> PDM Kota Magelang, dengan
+      // 3 PCM (lihat data/wilayah.json) -- jadi breakdown collection rate di sini
+      // dibedakan per PCM, bukan per PWM/provinsi.
+      const pcmCollectionData = [
+        { pcm: 'PCM Magelang Tengah', rate: 91 },
+        { pcm: 'PCM Magelang Selatan', rate: 83 },
+        { pcm: 'PCM Magelang Utara', rate: 69 },
       ];
 
       // jumlah transaksi bulanan nasional, Jan--Jul -- totalnya sengaja pas dengan
@@ -219,10 +217,10 @@
 
       function barClassKn(pct) { return pct >= 85 ? 'good' : (pct >= 70 ? 'warn' : 'bad'); }
       function renderWilayahBars() {
-        const sorted = [...wilayahCollectionData].sort((a, b) => b.rate - a.rate);
+        const sorted = [...pcmCollectionData].sort((a, b) => b.rate - a.rate);
         document.getElementById('kn-wilayah-bars').innerHTML = sorted.map(w => `
           <div class="bar-row">
-            <div class="bar-label">${w.wilayah}</div>
+            <div class="bar-label">${w.pcm}</div>
             <div class="bar-track"><div class="bar-fill ${barClassKn(w.rate)}" style="width:${w.rate}%;"></div></div>
             <div class="bar-pct">${w.rate}%</div>
           </div>`).join('');

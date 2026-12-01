@@ -251,24 +251,48 @@
           // ---- Pengguna -- Create/Update lewat panel, Delete langsung per baris (konfirmasi) ----
           let userEditIdx = null;
 
-          // struktur organisasi (PWM/PDM/PCM) -- sama seperti cascading dropdown di
-          // Manajemen Sekolah/Pendaftaran Sekolah, dipakai untuk field Cakupan pengguna.
+          // struktur organisasi (PWM/PDM/PCM) -- selaras data riil di
+          // data/wilayah.json (sama seperti cascading dropdown di Manajemen
+          // Sekolah/Pendaftaran Sekolah), dipakai untuk field Cakupan pengguna.
+          // Saat ini hanya PWM Jawa Tengah yang tersedia; PDM dengan status_data
+          // "belum_diriset" tetap ditampilkan tapi belum punya daftar PCM.
           const ORG_TREE_PENGGUNA = {
-            "PWM Jawa Timur": {
-              "PDM Surabaya": ["PCM Wonokromo", "PCM Genteng", "PCM Tegalsari"],
-              "PDM Sidoarjo": ["PCM Sidoarjo Kota", "PCM Waru", "PCM Krian"],
-              "PDM Malang": ["PCM Klojen", "PCM Lowokwaru"],
-            },
-            "PWM DKI Jakarta": {
-              "PDM Jakarta Selatan": ["PCM Kebayoran Baru", "PCM Pasar Minggu"],
-              "PDM Jakarta Timur": ["PCM Duren Sawit", "PCM Cakung"],
-            },
-            "PWM Jawa Barat": {
-              "PDM Bandung": ["PCM Coblong", "PCM Sukajadi"],
-              "PDM Bekasi": ["PCM Bekasi Timur", "PCM Bekasi Selatan"],
-            },
-            "PWM DI Yogyakarta": {
-              "PDM Kota Yogyakarta": ["PCM Danurejan", "PCM Gondokusuman"],
+            "PWM Jawa Tengah": {
+              "PDM Kabupaten Magelang": ["PCM Mungkid", "PCM Mertoyudan", "PCM Borobudur", "PCM Tempuran", "PCM Salaman", "PCM Secang", "PCM Ngluwar", "PCM Srumbung", "PCM Muntilan", "PCM Dukun", "PCM Salam", "PCM Bandongan", "PCM Sawangan", "PCM Candimulyo", "PCM Tegalrejo", "PCM Kaliangkrik", "PCM Grabag", "PCM Windusari", "PCM Kajoran", "PCM Ngablak", "PCM Pakis"],
+              "PDM Kota Magelang": ["PCM Magelang Selatan", "PCM Magelang Tengah", "PCM Magelang Utara"],
+              "PDM Kota Semarang": [],
+              "PDM Kabupaten Semarang": [],
+              "PDM Kendal": [],
+              "PDM Kota Salatiga": [],
+              "PDM Demak": [],
+              "PDM Pati": [],
+              "PDM Kudus": [],
+              "PDM Rembang": [],
+              "PDM Jepara": [],
+              "PDM Blora": [],
+              "PDM Grobogan": [],
+              "PDM Banyumas": [],
+              "PDM Purbalingga": [],
+              "PDM Banjarnegara": [],
+              "PDM Cilacap": [],
+              "PDM Klaten": [],
+              "PDM Boyolali": [],
+              "PDM Wonogiri": [],
+              "PDM Sukoharjo": [],
+              "PDM Sragen": [],
+              "PDM Kota Surakarta": [],
+              "PDM Karanganyar": [],
+              "PDM Purworejo": [],
+              "PDM Temanggung": [],
+              "PDM Wonosobo": [],
+              "PDM Kebumen": [],
+              "PDM Kabupaten Pekalongan": [],
+              "PDM Kota Pekalongan": [],
+              "PDM Batang": [],
+              "PDM Kota Tegal": [],
+              "PDM Kabupaten Tegal": [],
+              "PDM Brebes": [],
+              "PDM Pemalang": [],
             },
           };
 
@@ -303,7 +327,10 @@
             const pdm = document.getElementById("user-cakupan-pdm").value;
             const pcms = (ORG_TREE_PENGGUNA[pwm] || {})[pdm] || [];
             const sel = document.getElementById("user-cakupan-pcm");
-            sel.innerHTML = pcms.map((c) => `<option>${c}</option>`).join("");
+            sel.innerHTML = pcms.length
+              ? pcms.map((c) => `<option>${c}</option>`).join("")
+              : '<option value="">Belum ada data PCM</option>';
+            sel.disabled = pcms.length === 0;
             if (selectedPcm) sel.value = selectedPcm;
           }
           function setCakupanFields(cakupan) {

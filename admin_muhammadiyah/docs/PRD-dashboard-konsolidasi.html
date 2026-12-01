@@ -185,7 +185,7 @@
 </tr>
 <tr>
 <td>Versi dokumen</td>
-<td>v0.1</td>
+<td>v0.2</td>
 </tr>
 <tr>
 <td>Status</td>
@@ -213,7 +213,7 @@
 </tr>
 <tr>
 <td>Dokumen terkait</td>
-<td><code>dashboard-konsolidasi.html</code>, <code>app.js</code>, PRD Manajemen Sekolah, PRD Pendaftaran Sekolah</td>
+<td><code>dashboard-konsolidasi.html</code>, <code>app.js</code>, <code>data/wilayah.json</code>, PRD Manajemen Sekolah, PRD Pendaftaran Sekolah</td>
 </tr>
 </tbody>
 </table></div>
@@ -234,25 +234,31 @@
 <td>Tim Produk GeekGarden</td>
 <td>Draft awal berdasarkan prototipe <code>dashboard-konsolidasi.html</code></td>
 </tr>
+<tr>
+<td>v0.2</td>
+<td>01-12-2026</td>
+<td>Tim Produk GeekGarden</td>
+<td>Sinkronisasi dengan prototipe terkini: panel <strong>"Collection Rate per Wilayah"</strong> diubah menjadi <strong>"Collection Rate per Cabang (PCM)"</strong> (FR-02, US-02), dan filter wilayah pada panel Trend Transaksi Nasional (FR-03) diganti dari daftar provinsi fiktif menjadi daftar Cabang (PCM) riil -- karena data riil struktur organisasi di <code>data/wilayah.json</code> saat ini hanya mencakup 1 PWM (Jawa Tengah) dengan rincian PCM lengkap untuk PDM Kota Magelang (3 PCM: Magelang Selatan, Magelang Tengah, Magelang Utara), breakdown per PWM/wilayah provinsi tidak lagi representatif sehingga diturunkan ke granularitas PCM yang datanya benar-benar tersedia.</td>
+</tr>
 </tbody>
 </table></div>
 <hr />
 <h2>2. Ringkasan &amp; Latar Belakang</h2>
 <h3>2.1 Ringkasan</h3>
-<p>Dashboard Konsolidasi memberi Super Admin dan Admin Wilayah gambaran performa pembayaran SPP seluruh jaringan sekolah Muhammadiyah secara nasional dalam satu halaman, mencakup KPI agregat, ranking wilayah, tren transaksi, dan daftar sekolah terbaik/terburuk berdasarkan collection rate. Tujuannya agar Pusat bisa mengambil keputusan intervensi (pendampingan, eskalasi) tanpa harus merekap manual dari tiap sekolah.</p>
+<p>Dashboard Konsolidasi memberi Super Admin dan Admin Wilayah gambaran performa pembayaran SPP seluruh jaringan sekolah Muhammadiyah secara nasional dalam satu halaman, mencakup KPI agregat, ranking Cabang (PCM), tren transaksi, dan daftar sekolah terbaik/terburuk berdasarkan collection rate. Tujuannya agar Pusat bisa mengambil keputusan intervensi (pendampingan, eskalasi) tanpa harus merekap manual dari tiap sekolah.</p>
 <h3>2.2 Problem Statement</h3>
 <p><strong>Admin Pusat &amp; Pengurus Wilayah</strong> mengalami <strong>kesulitan memantau kesehatan pembayaran SPP ribuan sekolah secara real-time</strong> saat <strong>data pembayaran tersebar di masing-masing sekolah/wilayah</strong>, yang menyebabkan <strong>keterlambatan deteksi sekolah bermasalah dan intervensi yang reaktif, bukan proaktif</strong>.</p>
 <h3>2.3 Kondisi Saat Ini (As-Is)</h3>
 <p>Rekap performa pembayaran dikumpulkan manual dari laporan masing-masing PWM/PDM/sekolah (Excel, WhatsApp, email), sehingga data yang sampai ke Pusat sudah lama (lagging) dan tidak konsisten formatnya antar wilayah.</p>
 <h3>2.4 Kondisi yang Diharapkan (To-Be)</h3>
-<p>Super Admin login ke satu dashboard dan langsung melihat KPI nasional bulan berjalan, collection rate per wilayah, tren transaksi, serta sekolah dengan performa terbaik dan terburuk -- semua ter-update otomatis dari data transaksi platform, tanpa rekap manual.</p>
+<p>Super Admin login ke satu dashboard dan langsung melihat KPI nasional bulan berjalan, collection rate per Cabang (PCM), tren transaksi, serta sekolah dengan performa terbaik dan terburuk -- semua ter-update otomatis dari data transaksi platform, tanpa rekap manual.</p>
 <h3>2.5 Kenapa Sekarang?</h3>
 <p>Platform invoicing &amp; payment SPP sudah menangani onboarding dan transaksi sekolah; tanpa dashboard konsolidasi, data yang terkumpul tidak termanfaatkan untuk pengambilan keputusan Pusat, sehingga nilai platform bagi manajemen belum terasa.</p>
 <hr />
 <h2>3. Tujuan &amp; Metrik Keberhasilan</h2>
 <h3>3.1 Tujuan Bisnis</h3>
 <ol>
-<li>Memberikan visibilitas real-time atas collection rate nasional dan per wilayah kepada Pusat.</li>
+<li>Memberikan visibilitas real-time atas collection rate nasional dan per Cabang (PCM) kepada Pusat.</li>
 <li>Mempercepat identifikasi sekolah/wilayah bermasalah untuk pendampingan oleh PWM/PDM/PCM.</li>
 <li>Mengurangi waktu penyusunan laporan performa pembayaran dari manual (hari) menjadi instan (dashboard).</li>
 </ol>
@@ -399,7 +405,7 @@
 <td>Ekspor laporan (PDF/Excel)</td>
 </tr>
 <tr>
-<td>Ranking collection rate per wilayah (PWM) dengan indikator warna</td>
+<td>Ranking collection rate per Cabang (PCM) dengan indikator warna -- lingkup data saat ini terbatas pada PDM Kota Magelang (PWM Jawa Tengah), 3 PCM</td>
 <td>Drill-down transaksi per siswa/per sekolah dari dashboard</td>
 </tr>
 <tr>
@@ -414,9 +420,9 @@
 </table></div>
 <h3>5.2 Prioritas (MoSCoW)</h3>
 <ul>
-<li><strong>Must have</strong> -- KPI nasional, ranking wilayah, Top/Bottom 10 sekolah.</li>
+<li><strong>Must have</strong> -- KPI nasional, ranking Cabang (PCM), Top/Bottom 10 sekolah.</li>
 <li><strong>Should have</strong> -- Tren transaksi nasional dengan grafik.</li>
-<li><strong>Could have</strong> -- Filter grafik yang benar-benar fungsional (tahun/bulan/wilayah/jenjang).</li>
+<li><strong>Could have</strong> -- Filter grafik yang benar-benar fungsional (tahun/bulan/Cabang (PCM)/jenjang).</li>
 <li><strong>Won't have (now)</strong> -- Ekspor laporan, drill-down transaksi detail.</li>
 </ul>
 <h3>5.3 User Stories</h3>
@@ -438,9 +444,9 @@
 </tr>
 <tr>
 <td>US-02</td>
-<td>Sebagai Admin Wilayah, saya ingin melihat ranking collection rate per wilayah, supaya saya tahu posisi wilayah saya dibanding wilayah lain.</td>
+<td>Sebagai Admin Wilayah, saya ingin melihat ranking collection rate per Cabang (PCM), supaya saya tahu posisi cabang mana yang paling baik/buruk dalam cakupan saya.</td>
 <td>Must</td>
-<td>Given data wilayah tersedia, When membuka panel "Collection Rate per Wilayah", Then daftar wilayah terurut dari rate tertinggi ke terendah dengan indikator warna (hijau ≥85%, kuning 70-84%, merah &lt;70%)</td>
+<td>Given data Cabang (PCM) tersedia, When membuka panel "Collection Rate per Cabang (PCM)", Then daftar PCM terurut dari rate tertinggi ke terendah dengan indikator warna (hijau ≥85%, kuning 70-84%, merah &lt;70%)</td>
 </tr>
 <tr>
 <td>US-03</td>
@@ -480,19 +486,19 @@
 </tr>
 <tr>
 <td>FR-02</td>
-<td>Ranking Wilayah</td>
-<td>Sistem harus menampilkan daftar PWM terurut descending berdasarkan collection rate, dengan bar visual dan kode warna ambang (≥85% hijau, 70-84% kuning, &lt;70% merah)</td>
+<td>Ranking Cabang (PCM)</td>
+<td>Sistem harus menampilkan daftar Cabang (PCM) terurut descending berdasarkan collection rate, dengan bar visual dan kode warna ambang (≥85% hijau, 70-84% kuning, &lt;70% merah)</td>
 <td>US-02</td>
 <td>Must</td>
-<td>Ambang warna mengikuti legend: baik / perlu dipantau / perlu tindak lanjut</td>
+<td>Ambang warna mengikuti legend: baik / perlu dipantau / perlu tindak lanjut. Granularitas breakdown sengaja di level Cabang (PCM), bukan PWM/wilayah provinsi, karena data riil struktur organisasi (<code>data/wilayah.json</code>) saat ini hanya mencakup 1 PWM (Jawa Tengah) dengan rincian PCM lengkap untuk PDM Kota Magelang (3 PCM: Magelang Selatan, Magelang Tengah, Magelang Utara) -- breakdown per PWM baru bermakna setelah PDM/PCM wilayah lain selesai diriset</td>
 </tr>
 <tr>
 <td>FR-03</td>
 <td>Tren Transaksi</td>
-<td>Sistem harus menampilkan grafik garis jumlah transaksi nasional untuk 7 bulan terakhir, dengan filter tahun, bulan, wilayah, dan jenjang</td>
+<td>Sistem harus menampilkan grafik garis jumlah transaksi nasional untuk 7 bulan terakhir, dengan filter tahun, bulan, Cabang (PCM), dan jenjang</td>
 <td>US-04</td>
 <td>Should</td>
-<td>Pada fase awal filter boleh bersifat kosmetik (UI saja); versi produksi filter wajib memengaruhi data grafik</td>
+<td>Pada fase awal filter boleh bersifat kosmetik (UI saja); versi produksi filter wajib memengaruhi data grafik. Opsi filter Cabang (PCM) mengikuti data riil yang sama dengan FR-02 (3 PCM di bawah PDM Kota Magelang)</td>
 </tr>
 <tr>
 <td>FR-04</td>
@@ -532,7 +538,7 @@
 <td>Read</td>
 </tr>
 <tr>
-<td>Lihat ranking wilayah &amp; sekolah</td>
+<td>Lihat ranking Cabang (PCM) &amp; sekolah</td>
 <td>Read</td>
 <td>Read</td>
 <td>Read</td>
@@ -595,14 +601,14 @@
 <tr>
 <td>NFR-05</td>
 <td>Akurasi data</td>
-<td>Konsistensi angka antar KPI (Top/Bottom list, ranking wilayah, KPI agregat)</td>
+<td>Konsistensi angka antar KPI (Top/Bottom list, ranking Cabang (PCM), KPI agregat)</td>
 <td>Selisih 0% antar sumber data yang sama dalam satu snapshot</td>
 </tr>
 <tr>
 <td>NFR-06</td>
 <td>Usability</td>
 <td>Pengguna baru dapat memahami status kesehatan platform tanpa panduan</td>
-<td>&lt; 1 menit untuk mengidentifikasi wilayah/sekolah bermasalah</td>
+<td>&lt; 1 menit untuk mengidentifikasi Cabang (PCM)/sekolah bermasalah</td>
 </tr>
 </tbody>
 </table></div>
@@ -610,8 +616,8 @@
 <h2>8. Alur Pengguna &amp; Desain</h2>
 <ul>
 <li>Alur utama: Login → (role memiliki akses) → Dashboard Konsolidasi tampil otomatis sebagai halaman pertama bagi role dengan prioritas akses tertinggi ke modul ini.</li>
-<li>Wireframe: mengikuti struktur <code>dashboard-konsolidasi.html</code> (kartu KPI, panel wilayah, grafik tren, tabel Top/Bottom 10).</li>
-<li>Edge case yang wajib ditangani: wilayah/sekolah tanpa data transaksi bulan berjalan, bulan pertama sekolah baru diaktifkan (belum ada histori 7 bulan untuk tren).</li>
+<li>Wireframe: mengikuti struktur <code>dashboard-konsolidasi.html</code> (kartu KPI, panel "Collection Rate per Cabang (PCM)", grafik tren dengan filter Cabang (PCM), tabel Top/Bottom 10).</li>
+<li>Edge case yang wajib ditangani: Cabang (PCM)/sekolah tanpa data transaksi bulan berjalan, bulan pertama sekolah baru diaktifkan (belum ada histori 7 bulan untuk tren), PDM/PWM di luar PDM Kota Magelang yang belum punya data PCM riil (lihat Batasan).</li>
 </ul>
 <hr />
 <h2>9. Integrasi &amp; Dependensi</h2>
@@ -652,8 +658,8 @@
 <hr />
 <h2>10. Kebutuhan Data</h2>
 <ul>
-<li>Entitas utama: Sekolah, Siswa, Tagihan, Pembayaran, Wilayah (PWM/PDM/PCM), Transaksi.</li>
-<li>Agregasi yang dibutuhkan: total per bulan berjalan, per wilayah, per sekolah; histori 7 bulan untuk tren.</li>
+<li>Entitas utama: Sekolah, Siswa, Tagihan, Pembayaran, Wilayah (PWM/PDM/PCM, bersumber dari <code>data/wilayah.json</code>), Transaksi.</li>
+<li>Agregasi yang dibutuhkan: total per bulan berjalan, per Cabang (PCM), per sekolah; histori 7 bulan untuk tren.</li>
 <li>Retensi data: data transaksi &amp; agregat historis disimpan sesuai kebijakan retensi platform (lihat PRD terkait keuangan/audit).</li>
 <li>Laporan yang dibutuhkan ke depan: ekspor KPI nasional &amp; ranking sekolah per periode (out of scope fase ini).</li>
 </ul>
@@ -667,6 +673,8 @@
 <p><strong>Batasan:</strong></p>
 <ul>
 <li>Dashboard ini hanya menampilkan agregat; tidak menggantikan laporan keuangan resmi/audit.</li>
+<li>Breakdown "Collection Rate" pada fase ini dibedakan per <strong>Cabang (PCM)</strong>, bukan per PWM/wilayah provinsi, karena data riil struktur organisasi (<code>data/wilayah.json</code>) saat ini hanya mencakup 1 PWM (Jawa Tengah) dengan rincian PCM lengkap untuk PDM Kota Magelang (3 PCM: Magelang Selatan, Magelang Tengah, Magelang Utara) -- 33 PDM lain di PWM Jawa Tengah masih berstatus <code>belum_diriset</code> dan belum punya daftar PCM.</li>
+<li>Filter Cabang (PCM) pada panel Trend Transaksi Nasional mengikuti lingkup data yang sama (3 PCM di atas), belum mencakup seluruh PWM/PDM/PCM Muhammadiyah secara nasional.</li>
 </ul>
 <p><strong>Pertanyaan terbuka:</strong></p>
 <div class="table-scroll"><table>
@@ -682,7 +690,7 @@
 <tbody>
 <tr>
 <td>1</td>
-<td>Apakah filter tren transaksi (tahun/bulan/wilayah/jenjang) wajib fungsional penuh di rilis pertama, atau boleh menyusul?</td>
+<td>Apakah filter tren transaksi (tahun/bulan/Cabang (PCM)/jenjang) wajib fungsional penuh di rilis pertama, atau boleh menyusul?</td>
 <td>PO klien</td>
 <td>[DD-MM-YYYY]</td>
 <td>[ ]</td>
@@ -690,6 +698,13 @@
 <tr>
 <td>2</td>
 <td>Apakah dibutuhkan ekspor laporan (PDF/Excel) dari dashboard ini pada rilis pertama?</td>
+<td>PO klien</td>
+<td>[DD-MM-YYYY]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Setelah riset struktur wilayah (<code>data/wilayah.json</code>) untuk PWM/PDM lain selesai, apakah breakdown "Collection Rate" perlu dinaikkan kembali ke granularitas PWM/wilayah nasional, atau tetap di level Cabang (PCM) dengan daftar yang diperluas?</td>
 <td>PO klien</td>
 <td>[DD-MM-YYYY]</td>
 <td>[ ]</td>
@@ -721,6 +736,13 @@
 <td>M</td>
 <td>M</td>
 <td>Precompute/cache KPI harian, bukan query real-time penuh</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Breakdown "Collection Rate per Cabang (PCM)" hanya mewakili 3 PCM dalam 1 PDM (Kota Magelang) -- berisiko disalahartikan sebagai representasi nasional oleh pembaca dashboard</td>
+<td>M</td>
+<td>M</td>
+<td>Perjelas label/deskripsi panel bahwa data ini masih lingkup PDM Kota Magelang (PWM Jawa Tengah), bukan rata-rata nasional; perluas cakupan begitu <code>data/wilayah.json</code> diperkaya untuk PWM/PDM lain</td>
 <td>[ ]</td>
 </tr>
 </tbody>
@@ -785,7 +807,7 @@
 </tr>
 <tr>
 <td>PWM / PDM / PCM</td>
-<td>Pimpinan Wilayah / Daerah / Cabang Muhammadiyah -- struktur organisasi yang menaungi sekolah</td>
+<td>Pimpinan Wilayah / Daerah / Cabang Muhammadiyah -- struktur organisasi yang menaungi sekolah. Sumber data riil: <code>data/wilayah.json</code>, saat ini hanya mencakup 1 PWM (Jawa Tengah) dengan rincian PCM lengkap untuk PDM Kota Magelang (3 PCM) -- lihat Batasan</td>
 </tr>
 <tr>
 <td>H2H</td>

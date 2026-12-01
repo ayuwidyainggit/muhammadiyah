@@ -65,9 +65,9 @@ const rolesData = [
 let userSeq = 1;
 const usersData = [
   { id: userSeq++, nama: 'Siti Aminah', email: 'superadmin@geekgarden.id', password: 'admin123', roleId: 1, status: 'Aktif', cakupan: { level: 'Pusat' } },
-  { id: userSeq++, nama: 'Budi Santoso', email: 'wilayah.jatim@muhammadiyah.id', password: 'wilayah123', roleId: 2, status: 'Aktif', cakupan: { level: 'Wilayah', pwm: 'PWM Jawa Timur' } },
-  { id: userSeq++, nama: 'Ratna Dewi', email: 'daerah.sidoarjo@muhammadiyah.id', password: 'daerah123', roleId: 2, status: 'Aktif', cakupan: { level: 'Daerah', pwm: 'PWM Jawa Timur', pdm: 'PDM Sidoarjo' } },
-  { id: userSeq++, nama: 'Hendra Saputra', email: 'cabang.wonokromo@muhammadiyah.id', password: 'cabang123', roleId: 2, status: 'Aktif', cakupan: { level: 'Cabang', pwm: 'PWM Jawa Timur', pdm: 'PDM Surabaya', pcm: 'PCM Wonokromo' } },
+  { id: userSeq++, nama: 'Budi Santoso', email: 'wilayah.jatim@muhammadiyah.id', password: 'wilayah123', roleId: 2, status: 'Aktif', cakupan: { level: 'Wilayah', pwm: 'PWM Jawa Tengah' } },
+  { id: userSeq++, nama: 'Ratna Dewi', email: 'daerah.sidoarjo@muhammadiyah.id', password: 'daerah123', roleId: 2, status: 'Aktif', cakupan: { level: 'Daerah', pwm: 'PWM Jawa Tengah', pdm: 'PDM Kabupaten Magelang' } },
+  { id: userSeq++, nama: 'Hendra Saputra', email: 'cabang.wonokromo@muhammadiyah.id', password: 'cabang123', roleId: 2, status: 'Aktif', cakupan: { level: 'Cabang', pwm: 'PWM Jawa Tengah', pdm: 'PDM Kota Magelang', pcm: 'PCM Magelang Tengah' } },
   { id: userSeq++, nama: 'Rina Kartika', email: 'keuangan@muhammadiyah.id', password: 'keuangan123', roleId: 3, status: 'Aktif', cakupan: { level: 'Pusat' } },
   { id: userSeq++, nama: 'Ahmad Fauzi', email: 'staffkeuangan2@muhammadiyah.id', password: 'staff123', roleId: 3, status: 'Aktif', cakupan: { level: 'Pusat' } },
   { id: userSeq++, nama: 'Dedi Kurniawan', email: 'nonaktif@muhammadiyah.id', password: 'nonaktif123', roleId: 3, status: 'Nonaktif', cakupan: { level: 'Pusat' } },

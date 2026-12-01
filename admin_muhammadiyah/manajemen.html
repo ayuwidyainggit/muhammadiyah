@@ -866,10 +866,10 @@
               nama: "SD Muhammadiyah 4 Sidoarjo",
               npsn: "20501234",
               jenjang: "SD / MI",
-              wilayah: "PWM Jawa Timur",
-              daerah: "PDM Sidoarjo",
-              cabang: "PCM Sidoarjo Kota",
-              alamat: "Jl. Ahmad Dahlan No. 12, Sidoarjo, Jawa Timur",
+              wilayah: "PWM Jawa Tengah",
+              daerah: "PDM Kabupaten Magelang",
+              cabang: "PCM Mertoyudan",
+              alamat: "Jl. Ahmad Dahlan No. 12, Mertoyudan, Kabupaten Magelang, Jawa Tengah",
               adminNama: "Ahmad Yusuf",
               adminWa: "085712345678",
               adminEmail: "admin@sdmuh4sda.sch.id",
@@ -896,10 +896,10 @@
               nama: "SD Muhammadiyah 1 Surabaya",
               npsn: "20502211",
               jenjang: "SD / MI",
-              wilayah: "PWM Jawa Timur",
-              daerah: "PDM Surabaya",
-              cabang: "PCM Wonokromo",
-              alamat: "Jl. Raya Wonokromo No. 45, Surabaya, Jawa Timur",
+              wilayah: "PWM Jawa Tengah",
+              daerah: "PDM Kota Magelang",
+              cabang: "PCM Magelang Tengah",
+              alamat: "Jl. Tidar No. 21, Magelang Tengah, Kota Magelang, Jawa Tengah",
               adminNama: "Dewi Lestari",
               adminWa: "081322334455",
               adminEmail: "admin@sdmuh1sby.sch.id",
@@ -926,10 +926,10 @@
               nama: "SMP Muhammadiyah 2 Malang",
               npsn: "20509987",
               jenjang: "SMP / MTs",
-              wilayah: "PWM Jawa Timur",
-              daerah: "PDM Malang",
-              cabang: "PCM Klojen",
-              alamat: "Jl. Klojen No. 8, Malang, Jawa Timur",
+              wilayah: "PWM Jawa Tengah",
+              daerah: "PDM Kabupaten Magelang",
+              cabang: "PCM Muntilan",
+              alamat: "Jl. KH. Dahlan, Kendalgrowong, Muntilan, Kabupaten Magelang, Jawa Tengah",
               adminNama: "Rudi Hartono",
               adminWa: "081433445566",
               adminEmail: "admin@smpmuh2malang.sch.id",
@@ -957,10 +957,10 @@
               nama: "SMK Muhammadiyah 1 Yogyakarta",
               npsn: "20403321",
               jenjang: "SMK",
-              wilayah: "PWM DI Yogyakarta",
-              daerah: "PDM Kota Yogyakarta",
-              cabang: "PCM Danurejan",
-              alamat: "Jl. Danurejan No. 3, Yogyakarta",
+              wilayah: "PWM Jawa Tengah",
+              daerah: "PDM Kota Magelang",
+              cabang: "PCM Magelang Utara",
+              alamat: "Jl. Jeruk Timur VI No. 1A, Magelang Utara, Kota Magelang, Jawa Tengah",
               adminNama: "Fitriani Putri",
               adminWa: "081544556677",
               adminEmail: "admin@smkmuh1jogja.sch.id",
@@ -996,23 +996,47 @@
             "Lainnya",
           ];
 
-          // ---- struktur organisasi (PWM/PDM/PCM) -- sama seperti input cascading di Pendaftaran Sekolah ----
+          // ---- struktur organisasi (PWM/PDM/PCM) -- selaras data riil di
+          // data/wilayah.json (sama seperti input cascading di Pendaftaran Sekolah).
+          // Saat ini hanya PWM Jawa Tengah yang tersedia; PDM dengan status_data
+          // "belum_diriset" tetap ditampilkan tapi belum punya daftar PCM.
           const ORG_TREE_MS = {
-            "PWM Jawa Timur": {
-              "PDM Surabaya": ["PCM Wonokromo", "PCM Genteng", "PCM Tegalsari"],
-              "PDM Sidoarjo": ["PCM Sidoarjo Kota", "PCM Waru", "PCM Krian"],
-              "PDM Malang": ["PCM Klojen", "PCM Lowokwaru"],
-            },
-            "PWM DKI Jakarta": {
-              "PDM Jakarta Selatan": ["PCM Kebayoran Baru", "PCM Pasar Minggu"],
-              "PDM Jakarta Timur": ["PCM Duren Sawit", "PCM Cakung"],
-            },
-            "PWM Jawa Barat": {
-              "PDM Bandung": ["PCM Coblong", "PCM Sukajadi"],
-              "PDM Bekasi": ["PCM Bekasi Timur", "PCM Bekasi Selatan"],
-            },
-            "PWM DI Yogyakarta": {
-              "PDM Kota Yogyakarta": ["PCM Danurejan", "PCM Gondokusuman"],
+            "PWM Jawa Tengah": {
+              "PDM Kabupaten Magelang": ["PCM Mungkid", "PCM Mertoyudan", "PCM Borobudur", "PCM Tempuran", "PCM Salaman", "PCM Secang", "PCM Ngluwar", "PCM Srumbung", "PCM Muntilan", "PCM Dukun", "PCM Salam", "PCM Bandongan", "PCM Sawangan", "PCM Candimulyo", "PCM Tegalrejo", "PCM Kaliangkrik", "PCM Grabag", "PCM Windusari", "PCM Kajoran", "PCM Ngablak", "PCM Pakis"],
+              "PDM Kota Magelang": ["PCM Magelang Selatan", "PCM Magelang Tengah", "PCM Magelang Utara"],
+              "PDM Kota Semarang": [],
+              "PDM Kabupaten Semarang": [],
+              "PDM Kendal": [],
+              "PDM Kota Salatiga": [],
+              "PDM Demak": [],
+              "PDM Pati": [],
+              "PDM Kudus": [],
+              "PDM Rembang": [],
+              "PDM Jepara": [],
+              "PDM Blora": [],
+              "PDM Grobogan": [],
+              "PDM Banyumas": [],
+              "PDM Purbalingga": [],
+              "PDM Banjarnegara": [],
+              "PDM Cilacap": [],
+              "PDM Klaten": [],
+              "PDM Boyolali": [],
+              "PDM Wonogiri": [],
+              "PDM Sukoharjo": [],
+              "PDM Sragen": [],
+              "PDM Kota Surakarta": [],
+              "PDM Karanganyar": [],
+              "PDM Purworejo": [],
+              "PDM Temanggung": [],
+              "PDM Wonosobo": [],
+              "PDM Kebumen": [],
+              "PDM Kabupaten Pekalongan": [],
+              "PDM Kota Pekalongan": [],
+              "PDM Batang": [],
+              "PDM Kota Tegal": [],
+              "PDM Kabupaten Tegal": [],
+              "PDM Brebes": [],
+              "PDM Pemalang": [],
             },
           };
           const selMsWilayah = document.getElementById("ms-info-wilayah");
@@ -1027,9 +1051,10 @@
           function fillMsCabang() {
             const pcms =
               (ORG_TREE_MS[selMsWilayah.value] || {})[selMsDaerah.value] || [];
-            selMsCabang.innerHTML = pcms
-              .map((c) => `<option>${c}</option>`)
-              .join("");
+            selMsCabang.innerHTML = pcms.length
+              ? pcms.map((c) => `<option>${c}</option>`).join("")
+              : '<option value="">Belum ada data PCM</option>';
+            selMsCabang.disabled = pcms.length === 0;
           }
           function setMsOrgSelects(wilayah, daerah, cabang) {
             selMsWilayah.innerHTML = Object.keys(ORG_TREE_MS)
